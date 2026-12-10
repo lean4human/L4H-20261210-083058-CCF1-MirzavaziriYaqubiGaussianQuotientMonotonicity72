@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083058-CCF1-MirzavaziriYaqubiGaussianQuotientMonotonicity72",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N,k,a,b$ be integers with $0\\le k\\le N$ and $a,b\\ge 1$. For $r\\ge 1$ let $[r]_q=1+q+\\cdots+q^{r-1}$. The Gaussian binomial polynomial is\n$$\n\\genfrac{[}{]}{0pt}{}{N}{k}_q=\\prod_{j=1}^{k}\\frac{1-q^{N-k+j}}{1-q^j}.\n$$\nSuppose the two quotients\n$$\nU(q)=\\frac{\\genfrac{[}{]}{0pt}{}{N}{k}_q}{[a]_q},\n\\qquad P(q)=\\frac{U(q)}{[b]_q}\n$$\nare polynomials in $\\mathbb{Z}[q]$. Write $u_s$ for the coefficient of $q^s$ in $U$, and $p_t$ for the coefficient of $q^t$ in $P$. Set $D=\\deg P$. If $u_{s-1}\\le u_s$ for every integer $2\\le s\\le\\lfloor\\deg U/2\\rfloor$, must $p_1=p_{D-1}=-1$ and $p_t\\ge 0$ for every $t\\ge 0$ outside $\\{1,D-1\\}$?",
+          "title": "Mirzavaziri–Yaqubi Problem 7.2 on monotonicity and signs of Gaussian quotients",
+          "value": "The question tests whether weak coefficient increase of an intermediate Gaussian quotient controls the signs after a second exact division by a q-integer."
+        },
+        "zh": {
+          "statement": "设整数 $N,k,a,b$ 满足 $0\\le k\\le N$ 且 $a,b\\ge 1$。对 $r\\ge 1$，记 $[r]_q=1+q+\\cdots+q^{r-1}$。高斯二项式定义为\n$$\n\\genfrac{[}{]}{0pt}{}{N}{k}_q=\\prod_{j=1}^{k}\\frac{1-q^{N-k+j}}{1-q^j}.\n$$\n假设两个商\n$$\nU(q)=\\frac{\\genfrac{[}{]}{0pt}{}{N}{k}_q}{[a]_q},\n\\qquad P(q)=\\frac{U(q)}{[b]_q}\n$$\n都属于 $\\mathbb{Z}[q]$。记 $u_s$ 为 $U$ 的 $q^s$ 项系数，$p_t$ 为 $P$ 的 $q^t$ 项系数，并令 $D=\\deg P$。若对每个满足 $2\\le s\\le\\lfloor\\deg U/2\\rfloor$ 的整数 $s$ 都有 $u_{s-1}\\le u_s$，是否必有 $p_1=p_{D-1}=-1$，且对所有 $t\\ge 0$、$t\\notin\\{1,D-1\\}$ 都有 $p_t\\ge 0$？",
+          "title": "Mirzavaziri–Yaqubi 问题 7.2 的高斯二项式商单调性与系数符号",
+          "value": "本题考察高斯二项式经一次 q-整数整除后，商的系数弱递增能否控制第二次整除所得商的系数符号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Madjid Mirzavaziri",
+          "Daniel Yaqubi"
+        ],
+        "locator": "arXiv:2610.19249v1, §7, Problem 7.2, printed p. 16, the final question beginning “In particular, is this always the case”. The definitions of the Gaussian polynomial and the q-integer are in §1, p. 1.",
+        "path": "README.md",
+        "prior_credit": "Madjid Mirzavaziri and Daniel Yaqubi posed the sufficiency question. Their Lemma 4.1 proves the sign pattern under additional hypotheses, including a strict rise at the step from degree b to b+1 when b+1 lies in the comparison range. The pinned TrureTuring declaration refutes the sufficiency question using (N,k,a,b) = (30,3,7,10). The second quotient has degree 66 and coefficient −1 at degree 11.",
+        "revision": "79dd8cbcceae607b6b04c9da6c23ff2c2e00a6a3",
+        "sha256": "866eafffbbd90e533949860a0ef96b4aa7bb516fdce754599f68969872ff00ba"
+      },
+      "state": "preparing",
+      "target_digest": "f6726288d316bf44ed51f7decee9e045fce60580c2f81e152a8889f75196879d"
+    }
+  }
 }
