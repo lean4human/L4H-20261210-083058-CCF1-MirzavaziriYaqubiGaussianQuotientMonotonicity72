@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N,k,a,b$ be integers with $0\\le k\\le N$ and $a,b\\ge 1$.",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ N k a b : ℕ, k ≤ N → 1 ≤ a → 1 ≤ b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r\\ge 1$ let $[r]_q=1+q+\\cdots+q^{r-1}$.",
+      "id": "q-integer",
+      "lean_fragment": "noncomputable def MYGaussianQuotient.qInteger (r : ℕ) : ℕ[X] :=\n  ∑ j ∈ Finset.range r, X ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Gaussian binomial polynomial is\n$$\n\\genfrac{[}{]}{0pt}{}{N}{k}_q=\\prod_{j=1}^{k}\\frac{1-q^{N-k+j}}{1-q^j}.\n$$",
+      "id": "gaussian-polynomial",
+      "lean_fragment": "noncomputable def MYGaussianQuotient.gauss : ℕ → ℕ → ℤ[X]\n  | _, 0 => 1\n  | 0, _ + 1 => 0\n  | n + 1, k + 1 =>\n      MYGaussianQuotient.gauss n (k + 1) + X ^ (n - k) * MYGaussianQuotient.gauss n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the two quotients\n$$\nU(q)=\\frac{\\genfrac{[}{]}{0pt}{}{N}{k}_q}{[a]_q},\n\\qquad P(q)=\\frac{U(q)}{[b]_q}\n$$\nare polynomials in $\\mathbb{Z}[q]$.",
+      "id": "exact-quotients",
+      "lean_fragment": "∀ U P : ℤ[X],\n      MYGaussianQuotient.gauss N k = (MYGaussianQuotient.qInteger a).map (Nat.castRingHom ℤ) * U →\n      U = (MYGaussianQuotient.qInteger b).map (Nat.castRingHom ℤ) * P →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $u_s$ for the coefficient of $q^s$ in $U$, and $p_t$ for the coefficient of $q^t$ in $P$. Set $D=\\deg P$. If $u_{s-1}\\le u_s$ for every integer $2\\le s\\le\\lfloor\\deg U/2\\rfloor$",
+      "id": "adjacent-comparison",
+      "lean_fragment": "(∀ s : ℕ, 2 ≤ s → s ≤ U.natDegree / 2 → U.coeff (s - 1) ≤ U.coeff s) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $D=\\deg P$. If $u_{s-1}\\le u_s$ for every integer $2\\le s\\le\\lfloor\\deg U/2\\rfloor$, must $p_1=p_{D-1}=-1$",
+      "id": "exceptional-coefficients",
+      "lean_fragment": "P.coeff 1 = -1 ∧ P.coeff (P.natDegree - 1) = -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $p_t\\ge 0$ for every $t\\ge 0$ outside $\\{1,D-1\\}$?",
+      "id": "all-other-coefficients",
+      "lean_fragment": "∀ t : ℕ, t ≠ 1 → t ≠ P.natDegree - 1 → 0 ≤ P.coeff t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An empty product equals $1$. Coefficients beyond the degree of a polynomial equal $0$. In degree zero the index $D-1$ is interpreted as $0$, using natural-number subtraction.",
+      "id": "boundary-conventions",
+      "lean_fragment": "P.coeff 1 = -1 ∧ P.coeff (P.natDegree - 1) = -1 ∧\n        ∀ t : ℕ, t ≠ 1 → t ≠ P.natDegree - 1 → 0 ≤ P.coeff t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-79dd8cbcceae607b6b04c9da6c23ff2c2e00a6a3",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes both exact divisions and the range of the adjacent coefficient comparisons explicit. It records the universal sufficiency claim as a proposition that can be tested by a counterexample.",
+      "credit": "Madjid Mirzavaziri and Daniel Yaqubi posed the question and proved a sufficient criterion under additional hypotheses. Trureturing contributors formally refuted the universal claim with a second quotient that has an extra negative coefficient at degree eleven.",
+      "motivation": "The authors ask whether a weak rise in the coefficients of an intermediate Gaussian quotient controls the signs after a second exact division by a q-integer.",
+      "statement": "Let $N,k,a,b$ be integers with $0\\le k\\le N$ and $a,b\\ge 1$. For $r\\ge 1$ let $[r]_q=1+q+\\cdots+q^{r-1}$. The Gaussian binomial polynomial is\n$$\n\\genfrac{[}{]}{0pt}{}{N}{k}_q=\\prod_{j=1}^{k}\\frac{1-q^{N-k+j}}{1-q^j}.\n$$\nSuppose the two quotients\n$$\nU(q)=\\frac{\\genfrac{[}{]}{0pt}{}{N}{k}_q}{[a]_q},\n\\qquad P(q)=\\frac{U(q)}{[b]_q}\n$$\nare polynomials in $\\mathbb{Z}[q]$. Write $u_s$ for the coefficient of $q^s$ in $U$, and $p_t$ for the coefficient of $q^t$ in $P$. Set $D=\\deg P$. If $u_{s-1}\\le u_s$ for every integer $2\\le s\\le\\lfloor\\deg U/2\\rfloor$, must $p_1=p_{D-1}=-1$ and $p_t\\ge 0$ for every $t\\ge 0$ outside $\\{1,D-1\\}$?",
+      "title": "Mirzavaziri–Yaqubi Problem 7.2 on monotonicity and signs of Gaussian quotients"
+    },
+    "zh": {
+      "contribution": "形式化陈述明确两次整除和相邻系数的比较范围，将关于所有允许参数的充分性问句登记为可由反例检验的命题。",
+      "credit": "Madjid Mirzavaziri 和 Daniel Yaqubi 提出该问句，并在附加假设下证明一个充分条件。Trureturing 贡献者给出形式化反例，第二商在十一次项还有一个负系数。",
+      "motivation": "作者询问一次整除所得的高斯二项式商若从一次项到中间项弱递增，再除以一个量子整数后，能否确定第二商的系数符号。",
+      "statement": "设整数 $N,k,a,b$ 满足 $0\\le k\\le N$ 且 $a,b\\ge 1$。对 $r\\ge 1$，记 $[r]_q=1+q+\\cdots+q^{r-1}$。高斯二项式定义为\n$$\n\\genfrac{[}{]}{0pt}{}{N}{k}_q=\\prod_{j=1}^{k}\\frac{1-q^{N-k+j}}{1-q^j}.\n$$\n假设两个商\n$$\nU(q)=\\frac{\\genfrac{[}{]}{0pt}{}{N}{k}_q}{[a]_q},\n\\qquad P(q)=\\frac{U(q)}{[b]_q}\n$$\n都属于 $\\mathbb{Z}[q]$。记 $u_s$ 为 $U$ 的 $q^s$ 项系数，$p_t$ 为 $P$ 的 $q^t$ 项系数，并令 $D=\\deg P$。若对每个满足 $2\\le s\\le\\lfloor\\deg U/2\\rfloor$ 的整数 $s$ 都有 $u_{s-1}\\le u_s$，是否必有 $p_1=p_{D-1}=-1$，且对所有 $t\\ge 0$、$t\\notin\\{1,D-1\\}$ 都有 $p_t\\ge 0$？",
+      "title": "Mirzavaziri–Yaqubi 问题 7.2 的高斯二项式商单调性与系数符号"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083058-CCF1-MirzavaziriYaqubiGaussianQuotientMonotonicity72",
+  "review_scope": {
+    "boundary_cases": "The empty product is one, coefficient indices past the degree give zero, and natural subtraction uses zero at degree zero. An empty interval of adjacent comparisons imposes no additional guard.",
+    "correspondence": {
+      "conclusion": "Both specified coefficients of the second quotient must be negative one, and every remaining coefficient must be nonnegative.",
+      "correspondence": "The quantified adjacent inequalities expand weak increase on the stated interval. The two exact polynomial identities fix the quotients used in the sign assertion.",
+      "definitions": "The Gaussian product of Section One is represented by its q-Pascal recurrence, and the two divisor polynomials are finite geometric sums mapped to integer coefficients.",
+      "hypotheses": "The parameters are guarded by defined Gaussian indices and positive divisor lengths. Two exact multiplication equalities precede the adjacent weak comparisons through the middle of the first quotient.",
+      "reviewer": "site-review-wXq-YmTUNPG_F3cEXA6Nm_t0SrcG1ZlK8zq-PZShb8w",
+      "scope": "The frozen proposition represents the final sufficiency question within the polynomial quotient setting introduced in the first sentence. The opening request for a classification of all parameter tuples remains a separate subquestion.",
+      "source_statement": "Mirzavaziri and Yaqubi ask on page sixteen of arXiv version one whether weak increase of the first Gaussian quotient suffices for the stated two-exception sign pattern of the polynomial second quotient."
+    },
+    "dependencies": "The frozen target uses Mathlib and its own Gaussian and q-integer definitions. The separately referenced Trureturing result supplies the refutation after identifying those definitions.",
+    "domains": "The guarded integers are represented as natural parameters, and the two quotients range over polynomials with integer coefficients and natural coefficient indices.",
+    "nonvacuity": "The fixed counterexample supplies two exact quotient polynomials and verifies each required adjacent comparison. The coefficient at degree eleven violates the proposed sign condition.",
+    "preparer": "site-publication-79dd8cbcceae607b6b04c9da6c23ff2c2e00a6a3",
+    "reviewer": "site-review-wXq-YmTUNPG_F3cEXA6Nm_t0SrcG1ZlK8zq-PZShb8w",
+    "source_sha256": "866eafffbbd90e533949860a0ef96b4aa7bb516fdce754599f68969872ff00ba",
+    "target_digest": "f6726288d316bf44ed51f7decee9e045fce60580c2f81e152a8889f75196879d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Madjid Mirzavaziri",
+      "Daniel Yaqubi"
+    ],
+    "locator": "arXiv:2610.19249v1, §7, Problem 7.2, printed p. 16, the final question beginning “In particular, is this always the case”. The definitions of the Gaussian polynomial and the q-integer are in §1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Madjid Mirzavaziri and Daniel Yaqubi posed the sufficiency question. Their Lemma 4.1 proves the sign pattern under additional hypotheses, including a strict rise at the step from degree b to b+1 when b+1 lies in the comparison range. The pinned TrureTuring declaration refutes the sufficiency question using (N,k,a,b) = (30,3,7,10). The second quotient has degree 66 and coefficient −1 at degree 11.",
+    "revision": "79dd8cbcceae607b6b04c9da6c23ff2c2e00a6a3",
+    "sha256": "866eafffbbd90e533949860a0ef96b4aa7bb516fdce754599f68969872ff00ba"
+  },
+  "source_digest": "866eafffbbd90e533949860a0ef96b4aa7bb516fdce754599f68969872ff00ba",
+  "sources": {
+    "README.md": {
+      "sha256": "866eafffbbd90e533949860a0ef96b4aa7bb516fdce754599f68969872ff00ba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped BigOperators\n\n/-- The Gaussian binomial polynomial, defined by the q-Pascal recurrence. -/\nnoncomputable def MYGaussianQuotient.gauss : ℕ → ℕ → ℤ[X]\n  | _, 0 => 1\n  | 0, _ + 1 => 0\n  | n + 1, k + 1 =>\n      MYGaussianQuotient.gauss n (k + 1) + X ^ (n - k) * MYGaussianQuotient.gauss n k\n\n/-- The q-integer, with its coefficients in the natural numbers. -/\nnoncomputable def MYGaussianQuotient.qInteger (r : ℕ) : ℕ[X] :=\n  ∑ j ∈ Finset.range r, X ^ j\n\n/-- The final sufficiency question in Mirzavaziri and Yaqubi, Problem 7.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N k a b : ℕ, k ≤ N → 1 ≤ a → 1 ≤ b →\n    ∀ U P : ℤ[X],\n      MYGaussianQuotient.gauss N k = (MYGaussianQuotient.qInteger a).map (Nat.castRingHom ℤ) * U →\n      U = (MYGaussianQuotient.qInteger b).map (Nat.castRingHom ℤ) * P →\n      (∀ s : ℕ, 2 ≤ s → s ≤ U.natDegree / 2 → U.coeff (s - 1) ≤ U.coeff s) →\n      P.coeff 1 = -1 ∧ P.coeff (P.natDegree - 1) = -1 ∧\n        ∀ t : ℕ, t ≠ 1 → t ≠ P.natDegree - 1 → 0 ≤ P.coeff t\n",
+    "state": "preparing",
+    "target_digest": "f6726288d316bf44ed51f7decee9e045fce60580c2f81e152a8889f75196879d"
+  },
+  "target_id": "proposition"
+}
