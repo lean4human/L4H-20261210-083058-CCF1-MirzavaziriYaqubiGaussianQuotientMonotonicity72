@@ -24,6 +24,30 @@
           "value": "本题考察高斯二项式经一次 q-整数整除后，商的系数弱递增能否控制第二次整除所得商的系数符号。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty product is one, coefficient indices past the degree give zero, and natural subtraction uses zero at degree zero. An empty interval of adjacent comparisons imposes no additional guard.",
+        "correspondence": {
+          "conclusion": "Both specified coefficients of the second quotient must be negative one, and every remaining coefficient must be nonnegative.",
+          "correspondence": "The quantified adjacent inequalities expand weak increase on the stated interval. The two exact polynomial identities fix the quotients used in the sign assertion.",
+          "definitions": "The Gaussian product of Section One is represented by its q-Pascal recurrence, and the two divisor polynomials are finite geometric sums mapped to integer coefficients.",
+          "hypotheses": "The parameters are guarded by defined Gaussian indices and positive divisor lengths. Two exact multiplication equalities precede the adjacent weak comparisons through the middle of the first quotient.",
+          "reviewer": "site-review-wXq-YmTUNPG_F3cEXA6Nm_t0SrcG1ZlK8zq-PZShb8w",
+          "scope": "The frozen proposition represents the final sufficiency question within the polynomial quotient setting introduced in the first sentence. The opening request for a classification of all parameter tuples remains a separate subquestion.",
+          "source_statement": "Mirzavaziri and Yaqubi ask on page sixteen of arXiv version one whether weak increase of the first Gaussian quotient suffices for the stated two-exception sign pattern of the polynomial second quotient."
+        },
+        "dependencies": "The frozen target uses Mathlib and its own Gaussian and q-integer definitions. The separately referenced Trureturing result supplies the refutation after identifying those definitions.",
+        "domains": "The guarded integers are represented as natural parameters, and the two quotients range over polynomials with integer coefficients and natural coefficient indices.",
+        "evidence": {
+          "audit_sha256": "f3459bf242d752abb27e0d48954ab41732794793a69f5d129374af50ee3aaa4d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "78cbc377297941b872880b6a7efcaaa8eaae00c564e6bac4b32bd3d2d6143bea"
+        },
+        "nonvacuity": "The fixed counterexample supplies two exact quotient polynomials and verifies each required adjacent comparison. The coefficient at degree eleven violates the proposed sign condition.",
+        "preparer": "site-publication-79dd8cbcceae607b6b04c9da6c23ff2c2e00a6a3",
+        "reviewer": "site-review-wXq-YmTUNPG_F3cEXA6Nm_t0SrcG1ZlK8zq-PZShb8w",
+        "source_sha256": "866eafffbbd90e533949860a0ef96b4aa7bb516fdce754599f68969872ff00ba",
+        "target_digest": "f6726288d316bf44ed51f7decee9e045fce60580c2f81e152a8889f75196879d"
+      },
       "source": {
         "authors": [
           "Madjid Mirzavaziri",
@@ -35,7 +59,7 @@
         "revision": "79dd8cbcceae607b6b04c9da6c23ff2c2e00a6a3",
         "sha256": "866eafffbbd90e533949860a0ef96b4aa7bb516fdce754599f68969872ff00ba"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f6726288d316bf44ed51f7decee9e045fce60580c2f81e152a8889f75196879d"
     }
   }
